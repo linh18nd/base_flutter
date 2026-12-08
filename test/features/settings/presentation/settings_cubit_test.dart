@@ -6,6 +6,7 @@ import 'package:base_flutter/features/settings/domain/usecases/update_theme_mode
 import 'package:base_flutter/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logger/logger.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockUpdateThemeMode extends Mock implements UpdateThemeMode;
@@ -30,6 +31,7 @@ void main() {
         initial: initial,
         updateThemeMode: updateThemeMode,
         updateLanguage: updateLanguage,
+        logger: Logger(level: Level.off),
       );
 
   blocTest<SettingsCubit, SettingsState>(

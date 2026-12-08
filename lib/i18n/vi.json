@@ -32,5 +32,11 @@
   "connectionError": "Lỗi kết nối, vui lòng kiểm tra internet",
   "unauthorized": "Phiên đăng nhập đã hết hạn",
   "storageError": "Không thể lưu dữ liệu trên thiết bị",
-  "noData": "Không có dữ liệu"
+  "noData": "Không có dữ liệu",
+  "badRequest": "Không thể xử lý yêu cầu",
+  "forbidden": "Bạn không có quyền thực hiện thao tác này",
+  "notFound": "Không tìm thấy dữ liệu",
+  "tooManyRequests": "Quá nhiều yêu cầu, vui lòng thử lại sau",
+  "pageNotFound": "Không tìm thấy trang",
+  "goHome": "Về trang chủ"
 }

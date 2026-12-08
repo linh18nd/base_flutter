@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NotificationModel {
 
- String get id; String get title; String get message; NotificationType get type; DateTime get createdAt; bool get isRead;
+ String get id; String get title; String get message;@JsonKey(fromJson: _typeFromJson, toJson: _typeToJson) NotificationType get type; DateTime get createdAt; bool get isRead;
 /// Create a copy of NotificationModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $NotificationModelCopyWith<$Res>  {
   factory $NotificationModelCopyWith(NotificationModel value, $Res Function(NotificationModel) _then) = _$NotificationModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String message, NotificationType type, DateTime createdAt, bool isRead
+ String id, String title, String message,@JsonKey(fromJson: _typeFromJson, toJson: _typeToJson) NotificationType type, DateTime createdAt, bool isRead
 });
 
 
@@ -164,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String message,  NotificationType type,  DateTime createdAt,  bool isRead)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String message, @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson)  NotificationType type,  DateTime createdAt,  bool isRead)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationModel() when $default != null:
 return $default(_that.id,_that.title,_that.message,_that.type,_that.createdAt,_that.isRead);case _:
@@ -185,7 +185,7 @@ return $default(_that.id,_that.title,_that.message,_that.type,_that.createdAt,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String message,  NotificationType type,  DateTime createdAt,  bool isRead)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String message, @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson)  NotificationType type,  DateTime createdAt,  bool isRead)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationModel():
 return $default(_that.id,_that.title,_that.message,_that.type,_that.createdAt,_that.isRead);case _:
@@ -205,7 +205,7 @@ return $default(_that.id,_that.title,_that.message,_that.type,_that.createdAt,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String message,  NotificationType type,  DateTime createdAt,  bool isRead)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String message, @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson)  NotificationType type,  DateTime createdAt,  bool isRead)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationModel() when $default != null:
 return $default(_that.id,_that.title,_that.message,_that.type,_that.createdAt,_that.isRead);case _:
@@ -220,13 +220,13 @@ return $default(_that.id,_that.title,_that.message,_that.type,_that.createdAt,_t
 @JsonSerializable()
 
 class _NotificationModel extends NotificationModel {
-  const _NotificationModel({required this.id, required this.title, required this.message, required this.type, required this.createdAt, this.isRead = false}): super._();
+  const _NotificationModel({required this.id, required this.title, required this.message, @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson) required this.type, required this.createdAt, this.isRead = false}): super._();
   factory _NotificationModel.fromJson(Map<String, dynamic> json) => _$NotificationModelFromJson(json);
 
 @override final  String id;
 @override final  String title;
 @override final  String message;
-@override final  NotificationType type;
+@override@JsonKey(fromJson: _typeFromJson, toJson: _typeToJson) final  NotificationType type;
 @override final  DateTime createdAt;
 @override@JsonKey() final  bool isRead;
 
@@ -265,7 +265,7 @@ abstract mixin class _$NotificationModelCopyWith<$Res> implements $NotificationM
   factory _$NotificationModelCopyWith(_NotificationModel value, $Res Function(_NotificationModel) _then) = __$NotificationModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String message, NotificationType type, DateTime createdAt, bool isRead
+ String id, String title, String message,@JsonKey(fromJson: _typeFromJson, toJson: _typeToJson) NotificationType type, DateTime createdAt, bool isRead
 });
 
 

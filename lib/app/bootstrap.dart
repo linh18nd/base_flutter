@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:base_flutter/app/app.dart';
 import 'package:base_flutter/app/app_bloc_observer.dart';
 import 'package:base_flutter/app/di/injection.dart';
+import 'package:base_flutter/core/auth/auth_session.dart';
 import 'package:base_flutter/core/env/app_env.dart';
 import 'package:base_flutter/core/error/result.dart';
 import 'package:base_flutter/core/logger/app_logger.dart';
@@ -35,7 +36,8 @@ Future<void> bootstrap() async {
   runApp(await createApp());
 }
 
-/// Initializes everything the first frame needs (env, DI, settings, locale)
+/// Initializes everything the first frame needs (env, DI, session,
+/// settings, locale)
 /// and returns the root widget.
 ///
 /// Kept separate from [bootstrap] so E2E tests can build the real app
@@ -58,6 +60,7 @@ Future<Widget> createApp({
   await getIt.reset();
   await configureDependencies(env);
   await overrideDependencies?.call(getIt);
+  await getIt<AuthSession>().restore();
 
   final settings = switch (await getIt<GetSettings>()()) {
     Ok(:final value) => value,

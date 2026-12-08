@@ -8,6 +8,7 @@ import 'package:base_flutter/features/notifications/domain/usecases/remove_notif
 import 'package:base_flutter/features/notifications/domain/usecases/watch_notifications.dart';
 import 'package:base_flutter/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logger/logger.dart';
 
 /// Wires the real repository and in-memory data source to check the whole
 /// feature end to end.
@@ -31,6 +32,7 @@ void main() {
       markNotificationAsRead: MarkNotificationAsRead(repository),
       removeNotification: RemoveNotification(repository),
       clearNotifications: ClearNotifications(repository),
+      logger: Logger(level: Level.off),
     );
     await pumpEventQueue();
   });

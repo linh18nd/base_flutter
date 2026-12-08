@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:base_flutter/core/error/result.dart';
-import 'package:base_flutter/core/logger/app_logger.dart';
 import 'package:base_flutter/features/notifications/domain/entities/app_notification.dart';
 import 'package:base_flutter/features/notifications/domain/usecases/clear_notifications.dart';
 import 'package:base_flutter/features/notifications/domain/usecases/mark_notification_as_read.dart';
@@ -9,6 +8,7 @@ import 'package:base_flutter/features/notifications/domain/usecases/remove_notif
 import 'package:base_flutter/features/notifications/domain/usecases/watch_notifications.dart';
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:logger/logger.dart';
 
 part 'notifications_cubit.freezed.dart';
 part 'notifications_state.dart';
@@ -20,6 +20,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     required this._markNotificationAsRead,
     required this._removeNotification,
     required this._clearNotifications,
+    required this._logger,
   }) : super(const NotificationsState()) {
     _subscription = watchNotifications().listen(
       (items) => emit(state.copyWith(items: items)),
@@ -29,6 +30,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   final MarkNotificationAsRead _markNotificationAsRead;
   final RemoveNotification _removeNotification;
   final ClearNotifications _clearNotifications;
+  final Logger _logger;
   late final StreamSubscription<List<AppNotification>> _subscription;
 
   // The list itself updates through the stream; a failed change is only
@@ -43,7 +45,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   void _logIfFailed(Result<void> result) {
     if (result case Err(:final failure)) {
-      appLogger.w('Notification change failed: $failure');
+      _logger.w('Notification change failed: $failure');
     }
   }
 

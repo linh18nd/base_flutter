@@ -59,9 +59,9 @@ lib/
 │   ├── app.dart              # MaterialApp.router + bloc dùng toàn app
 │   ├── app_bloc_observer.dart
 │   ├── di/injection.dart     # đăng ký core + gọi đăng ký của từng feature
-│   ├── router/               # routes, GoRouter, bottom navigation shell
-│   └── splash/               # màn hình mở đầu
+│   └── router/               # routes, GoRouter, bottom navigation shell, trang 404
 ├── core/                     # hạ tầng kỹ thuật dùng chung, không chứa nghiệp vụ
+│   ├── auth/                 # AuthSession: trạng thái đăng nhập, router lắng nghe
 │   ├── env/                  # AppEnv theo flavor
 │   ├── error/                # Failure, Result, guard() / guardStorage()
 │   ├── network/              # tạo Dio, interceptor
@@ -136,10 +136,18 @@ Page ─▶ Cubit/Bloc ─▶ UseCase ─▶ Repository (interface)
 
 1. DataSource cứ để exception ném ra (`DioException`, lỗi parse…).
 2. RepositoryImpl bọc mọi lời gọi và trả về `Result<T>`: `Ok(value)` hoặc `Err(failure)`. Không exception nào lọt ra khỏi tầng data. Dùng helper theo loại nguồn dữ liệu (đều nằm trong `core/error/guard.dart`):
-   - `guard(...)` cho gọi API (Dio/retrofit): đổi lỗi mạng, timeout, mã HTTP, lỗi parse thành `Failure` tương ứng.
-   - `guardStorage(...)` cho đọc/ghi local (shared preferences, secure storage, database, bộ nhớ): mọi lỗi thành `StorageFailure`.
+   - `guard(...)` cho gọi API (Dio/retrofit): đổi lỗi mạng, timeout, mã HTTP, lỗi parse (`FormatException`, `TypeError` do json_serializable ném khi sai kiểu) thành `Failure` tương ứng.
+   - `guardStorage(...)` cho đọc/ghi local (shared preferences, secure storage, database, bộ nhớ): mọi exception thành `StorageFailure`.
+   - `Error` khác (`StateError`, `AssertionError`…) là bug trong code: cả hai helper **ném lại ở debug** để lộ ra ngay, ở release mới trả `UnknownFailure` để app không chết.
 3. `Failure` là sealed class (`NetworkFailure`, `TimeoutFailure`, `ServerFailure`, `UnauthorizedFailure`, `ParsingFailure`, …). Bloc/Cubit dùng `switch` bắt buộc xử lý đủ trường hợp.
-4. Chỉ ở UI mới đổi `Failure` thành chữ: `failure.message(context.t)` (`core/l10n/failure_message.dart`).
+4. Chỉ ở UI mới đổi `Failure` thành chữ: `failure.message(context.t)` (`core/l10n/failure_message.dart`). `ServerFailure` chọn chữ theo mã HTTP: 400/409/422 hiện message của server (lỗi nghiệp vụ, server nhận `Accept-Language` nên có thể đã dịch), 403/404/429 và 5xx dùng chữ của app vì message server thường mang tính kỹ thuật.
+5. Log: lớp nào cần log thì nhận `Logger` qua constructor (đăng ký trong DI), không gọi thẳng `appLogger`. `guard`/`guardStorage` có tham số `logger:` (mặc định `appLogger`) để test tắt log.
+
+### Đăng nhập và hết phiên
+
+`AuthSession` (`core/auth/`) là nguồn duy nhất cho trạng thái đăng nhập: đọc token lúc khởi động (`restore()` trong `createApp`), feature đăng nhập gọi `signIn` / `signOut`. Server trả 401 thì `AuthInterceptor` gọi `AuthSession.expire()` (xoá token, đăng xuất); request vẫn trả `UnauthorizedFailure` như thường.
+
+GoRouter nghe `AuthSession` qua `refreshListenable`, nên `redirect` chạy lại mỗi khi trạng thái đổi. Hiện mọi route đều công khai vì base chưa có màn đăng nhập; khi thêm thì tạo `Routes.login` và điền `_redirect` trong `app_router.dart` (hướng dẫn ngay tại hàm đó).
 
 ## Cubit hay Bloc?
 
@@ -200,7 +208,7 @@ Lệnh này sinh 12 file theo đúng quy ước ở trên: entity, DTO, retrofit
 Còn 3 việc làm tay (lệnh in ra sau khi chạy xong):
 
 1. Gọi `registerOrdersFeature(getIt)` trong `lib/app/di/injection.dart`.
-2. Thêm route trong `lib/app/router/routes.dart` và `app_router.dart`, tạo Cubit ngay tại route:
+2. Thêm route trong `lib/app/router/routes.dart` và `app_router.dart`, tạo Cubit ngay tại route. Route con (lồng trong route khác) cần path tương đối: khai báo hằng đoạn (`ordersSegment = 'orders'`) cho route và ghép full path từ nó để điều hướng, như `Routes.search`:
    ```dart
    GoRoute(
      path: Routes.orders,

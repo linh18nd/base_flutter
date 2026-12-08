@@ -25,6 +25,7 @@ void registerSettingsFeature(GetIt getIt) {
         initial: initial,
         updateThemeMode: getIt(),
         updateLanguage: getIt(),
+        logger: getIt(),
       ),
     );
 }

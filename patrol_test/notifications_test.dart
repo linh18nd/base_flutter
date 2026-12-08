@@ -7,7 +7,8 @@ import 'package:patrol/patrol.dart';
 import 'support/test_app.dart';
 
 // The app currently starts with two demo notifications, ids "welcome" and
-// "update" (see _demoNotifications in lib/app/di/injection.dart).
+// "update" (see
+// lib/features/notifications/data/datasources/demo_notifications.dart).
 void main() {
   patrolTest('reading, removing and clearing notifications', ($) async {
     await pumpTestApp($);

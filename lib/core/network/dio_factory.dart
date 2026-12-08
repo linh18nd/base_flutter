@@ -9,6 +9,7 @@ Dio createDio({
   required AppEnv env,
   required TokenStorage tokenStorage,
   required String Function() languageCode,
+  required Future<void> Function() onUnauthorized,
   required Logger logger,
 }) {
   final dio = Dio(
@@ -25,7 +26,11 @@ Dio createDio({
   );
 
   dio.interceptors.addAll([
-    AuthInterceptor(tokenStorage: tokenStorage, languageCode: languageCode),
+    AuthInterceptor(
+      tokenStorage: tokenStorage,
+      languageCode: languageCode,
+      onUnauthorized: onUnauthorized,
+    ),
     if (!env.isProd) LoggingInterceptor(logger),
   ]);
 

@@ -14,7 +14,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   ///
   /// Usage:
   /// final t = Translations.of(context);
-  static Translations of(BuildContext context) => InheritedLocaleData.of<AppLocale, Translations>(context).translations;
+  static Translations of(BuildContext context) =>
+      InheritedLocaleData.of<AppLocale, Translations>(context).translations;
 
   /// You can call this constructor and build your own translation instance of this locale.
   /// Constructing via the enum [AppLocale.build] is preferred.
@@ -23,7 +24,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
     PluralResolver? cardinalResolver,
     PluralResolver? ordinalResolver,
     TranslationMetadata<AppLocale, Translations>? meta,
-  }) : assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+  }) : assert(
+         overrides == null,
+         'Set "translation_overrides: true" in order to enable this feature.',
+       ),
        _meta =
            meta ??
            TranslationMetadata(
@@ -40,7 +44,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   late final Translations _root = this; // ignore: unused_field
 
-  Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
+  Translations $copyWith({
+    TranslationMetadata<AppLocale, Translations>? meta,
+  }) => Translations(meta: meta ?? this.$meta);
 
   // Translations
 
@@ -87,7 +93,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'No results for "{{query}}"'
   ///
   /// vi: 'Không tìm thấy kết quả cho "{{query}}"'
-  String no_results({required Object query}) => 'Không tìm thấy kết quả cho "${query}"';
+  String no_results({required Object query}) =>
+      'Không tìm thấy kết quả cho "${query}"';
 
   /// en: 'Theme mode'
   ///
@@ -132,7 +139,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Version {{version}} ({{build}})'
   ///
   /// vi: 'Phiên bản {{version}} ({{build}})'
-  String app_version({required Object version, required Object build}) => 'Phiên bản ${version} (${build})';
+  String app_version({required Object version, required Object build}) =>
+      'Phiên bản ${version} (${build})';
 
   /// en: 'No notifications'
   ///
@@ -213,4 +221,34 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   ///
   /// vi: 'Không có dữ liệu'
   String get no_data => 'Không có dữ liệu';
+
+  /// en: 'The request could not be processed'
+  ///
+  /// vi: 'Không thể xử lý yêu cầu'
+  String get bad_request => 'Không thể xử lý yêu cầu';
+
+  /// en: 'You don't have permission to do this'
+  ///
+  /// vi: 'Bạn không có quyền thực hiện thao tác này'
+  String get forbidden => 'Bạn không có quyền thực hiện thao tác này';
+
+  /// en: 'The requested data was not found'
+  ///
+  /// vi: 'Không tìm thấy dữ liệu'
+  String get not_found => 'Không tìm thấy dữ liệu';
+
+  /// en: 'Too many requests, please try again later'
+  ///
+  /// vi: 'Quá nhiều yêu cầu, vui lòng thử lại sau'
+  String get too_many_requests => 'Quá nhiều yêu cầu, vui lòng thử lại sau';
+
+  /// en: 'Page not found'
+  ///
+  /// vi: 'Không tìm thấy trang'
+  String get page_not_found => 'Không tìm thấy trang';
+
+  /// en: 'Go to home'
+  ///
+  /// vi: 'Về trang chủ'
+  String get go_home => 'Về trang chủ';
 }

@@ -11,7 +11,7 @@ _NotificationModel _$NotificationModelFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       title: json['title'] as String,
       message: json['message'] as String,
-      type: $enumDecode(_$NotificationTypeEnumMap, json['type']),
+      type: _typeFromJson(json['type'] as String),
       createdAt: DateTime.parse(json['createdAt'] as String),
       isRead: json['isRead'] as bool? ?? false,
     );
@@ -21,13 +21,7 @@ Map<String, dynamic> _$NotificationModelToJson(_NotificationModel instance) =>
       'id': instance.id,
       'title': instance.title,
       'message': instance.message,
-      'type': _$NotificationTypeEnumMap[instance.type]!,
+      'type': _typeToJson(instance.type),
       'createdAt': instance.createdAt.toIso8601String(),
       'isRead': instance.isRead,
     };
-
-const _$NotificationTypeEnumMap = {
-  NotificationType.info: 'info',
-  NotificationType.warning: 'warning',
-  NotificationType.error: 'error',
-};

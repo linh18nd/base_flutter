@@ -24,7 +24,7 @@ void main() {
   patrolTest('a failed first page can be retried', ($) async {
     await pumpTestApp($, api: FakeApi()..failNextPostsRequests = 1);
 
-    await $('Service unavailable').waitUntilVisible();
+    await $(t.server_error).waitUntilVisible();
     await $(FailureView.retryButtonKey).tap();
 
     await $(PostsKeys.postTile(1)).waitUntilVisible();
@@ -52,7 +52,7 @@ void main() {
     await $.tester.drag($(PostsKeys.postTile(1)), const Offset(0, 400));
     await $.pumpAndSettle();
 
-    await $('Service unavailable').waitUntilVisible();
+    await $(t.server_error).waitUntilVisible();
     await $(PostsKeys.postTile(1)).waitUntilVisible();
     expect(api.pageRequests(1), 2);
   });

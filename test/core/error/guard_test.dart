@@ -3,6 +3,9 @@ import 'package:base_flutter/core/error/guard.dart';
 import 'package:base_flutter/core/error/result.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logger/logger.dart';
+
+final _silent = Logger(level: Level.off);
 
 DioException _dio(DioExceptionType type, {int? status, Object? data}) {
   final options = RequestOptions(path: '/x');
@@ -27,7 +30,10 @@ void main() {
     });
 
     test('maps TypeError to ParsingFailure', () async {
-      final result = await guard<int>(() async => (null as dynamic) as int);
+      final result = await guard<int>(
+        () async => (null as dynamic) as int,
+        logger: _silent,
+      );
       expect(
         result,
         isA<Err<int>>().having(
@@ -38,8 +44,26 @@ void main() {
       );
     });
 
-    test('maps unknown errors to UnknownFailure', () async {
-      final result = await guard<int>(() async => throw StateError('boom'));
+    test('maps FormatException to ParsingFailure', () async {
+      final result = await guard<int>(
+        () async => throw const FormatException('bad json'),
+        logger: _silent,
+      );
+      expect(
+        result,
+        isA<Err<int>>().having(
+          (r) => r.failure,
+          'failure',
+          isA<ParsingFailure>(),
+        ),
+      );
+    });
+
+    test('maps unknown exceptions to UnknownFailure', () async {
+      final result = await guard<int>(
+        () async => throw Exception('plugin failed'),
+        logger: _silent,
+      );
       expect(
         result,
         isA<Err<int>>().having(
@@ -47,6 +71,14 @@ void main() {
           'failure',
           isA<UnknownFailure>(),
         ),
+      );
+    });
+
+    // Tests run in debug mode; release builds return UnknownFailure instead.
+    test('rethrows other errors (bugs) in debug builds', () async {
+      await expectLater(
+        guard<int>(() async => throw StateError('boom'), logger: _silent),
+        throwsStateError,
       );
     });
   });
@@ -60,9 +92,10 @@ void main() {
       );
     });
 
-    test('maps any error to StorageFailure', () async {
+    test('maps exceptions to StorageFailure', () async {
       final result = await guardStorage<void>(
         () async => throw Exception('disk full'),
+        logger: _silent,
       );
       expect(
         result,
@@ -71,6 +104,16 @@ void main() {
           'failure',
           isA<StorageFailure>(),
         ),
+      );
+    });
+
+    test('rethrows errors (bugs) in debug builds', () async {
+      await expectLater(
+        guardStorage<void>(
+          () async => throw StateError('boom'),
+          logger: _silent,
+        ),
+        throwsStateError,
       );
     });
   });

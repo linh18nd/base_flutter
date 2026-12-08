@@ -1,10 +1,10 @@
 import 'package:base_flutter/core/error/result.dart';
-import 'package:base_flutter/core/logger/app_logger.dart';
 import 'package:base_flutter/features/settings/domain/entities/app_settings.dart';
 import 'package:base_flutter/features/settings/domain/usecases/update_language.dart';
 import 'package:base_flutter/features/settings/domain/usecases/update_theme_mode.dart';
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:logger/logger.dart';
 
 part 'settings_cubit.freezed.dart';
 part 'settings_state.dart';
@@ -18,10 +18,12 @@ class SettingsCubit extends Cubit<SettingsState> {
     required AppSettings initial,
     required this._updateThemeMode,
     required this._updateLanguage,
+    required this._logger,
   }) : super(SettingsState(settings: initial));
 
   final UpdateThemeMode _updateThemeMode;
   final UpdateLanguage _updateLanguage;
+  final Logger _logger;
 
   Future<void> setThemeMode(AppThemeMode mode) async {
     if (mode == state.settings.themeMode) return;
@@ -41,7 +43,7 @@ class SettingsCubit extends Cubit<SettingsState> {
 
   void _logIfFailed(Result<void> result) {
     if (result case Err(:final failure)) {
-      appLogger.w('Could not persist settings: $failure');
+      _logger.w('Could not persist settings: $failure');
     }
   }
 }

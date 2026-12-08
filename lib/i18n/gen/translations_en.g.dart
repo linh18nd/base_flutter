@@ -11,7 +11,8 @@ import 'package:slang/generated.dart';
 import 'translations.g.dart';
 
 // Path: <root>
-class TranslationsEn extends Translations with BaseTranslations<AppLocale, Translations> {
+class TranslationsEn extends Translations
+    with BaseTranslations<AppLocale, Translations> {
   /// You can call this constructor and build your own translation instance of this locale.
   /// Constructing via the enum [AppLocale.build] is preferred.
   TranslationsEn({
@@ -19,7 +20,10 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
     PluralResolver? cardinalResolver,
     PluralResolver? ordinalResolver,
     TranslationMetadata<AppLocale, Translations>? meta,
-  }) : assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+  }) : assert(
+         overrides == null,
+         'Set "translation_overrides: true" in order to enable this feature.',
+       ),
        _meta =
            meta ??
            TranslationMetadata(
@@ -28,7 +32,10 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
              cardinalResolver: cardinalResolver,
              ordinalResolver: ordinalResolver,
            ),
-       super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver);
+       super(
+         cardinalResolver: cardinalResolver,
+         ordinalResolver: ordinalResolver,
+       );
 
   /// Metadata for the translations of <en>.
   final TranslationMetadata<AppLocale, Translations> _meta;
@@ -38,7 +45,9 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final TranslationsEn _root = this; // ignore: unused_field
 
   @override
-  TranslationsEn $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsEn(meta: meta ?? this.$meta);
+  TranslationsEn $copyWith({
+    TranslationMetadata<AppLocale, Translations>? meta,
+  }) => TranslationsEn(meta: meta ?? this.$meta);
 
   // Translations
   @override
@@ -76,7 +85,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   @override
   String get app_info => 'App info';
   @override
-  String app_version({required Object version, required Object build}) => 'Version ${version} (${build})';
+  String app_version({required Object version, required Object build}) =>
+      'Version ${version} (${build})';
   @override
   String get no_notifications => 'No notifications';
   @override
@@ -88,7 +98,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   @override
   String get update_available => 'Update available';
   @override
-  String get update_available_message => 'A new version of the app is available';
+  String get update_available_message =>
+      'A new version of the app is available';
   @override
   String get retry => 'Retry';
   @override
@@ -109,4 +120,16 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   String get storage_error => 'Could not save data on this device';
   @override
   String get no_data => 'No data';
+  @override
+  String get bad_request => 'The request could not be processed';
+  @override
+  String get forbidden => 'You don\'t have permission to do this';
+  @override
+  String get not_found => 'The requested data was not found';
+  @override
+  String get too_many_requests => 'Too many requests, please try again later';
+  @override
+  String get page_not_found => 'Page not found';
+  @override
+  String get go_home => 'Go to home';
 }

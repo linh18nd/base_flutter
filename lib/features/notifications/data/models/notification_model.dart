@@ -13,6 +13,7 @@ abstract class NotificationModel with _$NotificationModel {
     required String id,
     required String title,
     required String message,
+    @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson)
     required NotificationType type,
     required DateTime createdAt,
     @Default(false) bool isRead,
@@ -42,3 +43,19 @@ abstract class NotificationModel with _$NotificationModel {
     isRead: isRead,
   );
 }
+
+// Wire values are spelled out here, not taken from the enum names, so
+// renaming a domain [NotificationType] value never changes stored or
+// received data: the exhaustive switch makes the compiler point here.
+String _typeToJson(NotificationType type) => switch (type) {
+  NotificationType.info => 'info',
+  NotificationType.warning => 'warning',
+  NotificationType.error => 'error',
+};
+
+/// Unknown values (e.g. a type added by a newer backend) fall back to info.
+NotificationType _typeFromJson(String value) => switch (value) {
+  'warning' => NotificationType.warning,
+  'error' => NotificationType.error,
+  _ => NotificationType.info,
+};

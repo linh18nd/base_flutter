@@ -1,6 +1,7 @@
 import 'package:base_flutter/app/di/injection.dart';
 import 'package:base_flutter/app/router/app_router.dart';
 import 'package:base_flutter/core/app_info/app_info.dart';
+import 'package:base_flutter/core/auth/auth_session.dart';
 import 'package:base_flutter/core/theme/app_theme.dart';
 import 'package:base_flutter/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:base_flutter/features/settings/domain/entities/app_settings.dart';
@@ -20,7 +21,7 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  late final GoRouter _router = createRouter();
+  late final GoRouter _router = createRouter(authSession: getIt<AuthSession>());
 
   @override
   void dispose() {
